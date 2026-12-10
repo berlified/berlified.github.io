@@ -1,0 +1,161 @@
+---
+import "../styles/global.css";
+
+const skills = [
+  {
+    name: "video-style-1",
+    group: "video",
+    description: "Illustrated survival explainers with story-led scenes, maps, and practical guidance.",
+    url: "https://github.com/berlified/video-skills/blob/main/video-style-1/SKILL.md",
+    search: "illustrated survival preparedness explainer maps story 2d animation",
+  },
+  {
+    name: "video-style-2",
+    group: "video",
+    description: "Clean fitness explainers with simple movement demos and minimal typography.",
+    url: "https://github.com/berlified/video-skills/blob/main/video-style-2/SKILL.md",
+    search: "minimalist white fitness workout exercise cartoon explainer",
+  },
+  {
+    name: "video-style-3",
+    group: "video",
+    description: "Cinematic science explainers with original 3D scenes and clear visual storytelling.",
+    url: "https://github.com/berlified/video-skills/blob/main/video-style-3/SKILL.md",
+    search: "cinematic dark 3d science biology physiology health anatomy explainer",
+  },
+  {
+    name: "research",
+    group: "creator",
+    description: "Find audience interests, content gaps, and demand signals from a social channel.",
+    url: "https://github.com/berlified/yt-pocketsflow/blob/main/skills/research/SKILL.md",
+    search: "youtube instagram channel analyze audience demand signals videos",
+  },
+  {
+    name: "inspiration",
+    group: "creator",
+    description: "Explore competing products and find a clear position for your idea.",
+    url: "https://github.com/berlified/yt-pocketsflow/blob/main/skills/inspiration/SKILL.md",
+    search: "competitors digital products niche positioning research",
+  },
+  {
+    name: "create",
+    group: "creator",
+    description: "Build a digital product, from its curriculum and assets to launch materials.",
+    url: "https://github.com/berlified/yt-pocketsflow/blob/main/skills/create/SKILL.md",
+    search: "build digital product curriculum assets templates marketing course",
+  },
+  {
+    name: "pocketsflow-create",
+    group: "creator",
+    description: "Set up product pages, payments, and checkout links with Pocketsflow.",
+    url: "https://github.com/berlified/yt-pocketsflow/blob/main/skills/pocketsflow-create/SKILL.md",
+    search: "deploy host product checkout payment pricing links",
+  },
+];
+
+const groups = [
+  { id: "video", title: "Video production", range: "01 — 03" },
+  { id: "creator", title: "Creator workflow", range: "04 — 07" },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090909">
+    <meta
+      name="description"
+      content="Reusable AI skills for video production and creator workflows."
+    >
+    <title>Creator Skills — Berlified</title>
+  </head>
+  <body>
+    <main class="shell">
+      <nav class="topbar" aria-label="Main navigation">
+        <a class="wordmark" href="/" aria-label="Berlified home">Berlified<span>.</span></a>
+        <a class="button button-outline nav-link" href="https://github.com/berlified" target="_blank" rel="noreferrer">
+          GITHUB <span aria-hidden="true">↗</span>
+        </a>
+      </nav>
+
+      <header class="hero">
+        <p class="eyebrow">TOOLS FOR THE INDEPENDENT CREATOR</p>
+        <h1>Skills for the whole<br class="desktop-break"> creative process.</h1>
+        <p class="hero-copy">
+          Reusable playbooks for video production and creator businesses — from channel research to product launch.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-solid" href="#skills">EXPLORE THE SKILLS <span aria-hidden="true">↓</span></a>
+          <a class="button button-outline" href="https://github.com/berlified/video-skills" target="_blank" rel="noreferrer">
+            VIEW ON GITHUB <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </header>
+
+      <section class="library" id="skills" aria-labelledby="library-title">
+        <div class="library-heading">
+          <h2 id="library-title">Skill library</h2>
+          <span class="results-count" id="results-count" aria-live="polite">07 skills</span>
+        </div>
+
+        <label class="search" for="skill-search">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+            <circle cx="10.8" cy="10.8" r="6.8"></circle>
+            <path d="m16 16 4.2 4.2"></path>
+          </svg>
+          <input
+            id="skill-search"
+            type="search"
+            placeholder="Search skills..."
+            autocomplete="off"
+            spellcheck="false"
+            aria-describedby="search-hint"
+          >
+          <kbd id="search-hint">/</kbd>
+        </label>
+
+        <div class="groups">
+          {groups.map((group) => (
+            <section class="skill-group" data-skill-group={group.id} aria-labelledby={`${group.id}-title`}>
+              <div class="group-heading">
+                <h3 id={`${group.id}-title`}>{group.title}</h3>
+                <span>{group.range}</span>
+              </div>
+              <div class="skill-list">
+                {skills.filter((skill) => skill.group === group.id).map((skill) => (
+                  <a
+                    class="skill-link"
+                    href={skill.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    data-search={`${skill.name} ${skill.description} ${skill.search}`}
+                  >
+                    <span class="skill-content">
+                      <span class="skill-name">{skill.name}</span>
+                      <span class="skill-description">{skill.description}</span>
+                    </span>
+                    <span class="skill-arrow" aria-hidden="true">↗</span>
+                  </a>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+        <p class="empty-state" id="empty-state" hidden>No skills found.</p>
+      </section>
+
+      <footer class="footer">
+        <span>MADE TO BE PUT TO WORK.</span>
+        <div>
+          <a href="https://github.com/berlified/video-skills" target="_blank" rel="noreferrer">video-skills ↗</a>
+          <a href="https://github.com/berlified/yt-pocketsflow" target="_blank" rel="noreferrer">yt-pocketsflow ↗</a>
+        </div>
+      </footer>
+    </main>
+    <script>
+      import "../scripts/search.js";
+    </script>
+  </body>
+</html>
