@@ -10,3 +10,5 @@ npm run dev
 ```
 
 Run `npm run build` to generate the static site in `dist/`.
+
+Pushes to `main` build and deploy `dist/` to GitHub Pages through GitHub Actions.
